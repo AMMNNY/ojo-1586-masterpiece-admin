@@ -95,7 +95,7 @@ if ($actor) {
             break;
         case 'properties':
             [$rows,$number,$pageCount] = pageRows($db, 'FROM properties t',
-                ' WHERE (t.title LIKE ? OR t.city LIKE ?) AND (?=0 OR t.category_id=?) AND (?=\'\' OR t.status=?)',
+                ' WHERE (t.title LIKE ? OR t.city LIKE ?) AND (CAST(? AS INTEGER)=0 OR t.category_id=?) AND (?=\'\' OR t.status=?)',
                 [$like,$like,$category,$category,$status,$status], $number);
             break;
         case 'requests':
